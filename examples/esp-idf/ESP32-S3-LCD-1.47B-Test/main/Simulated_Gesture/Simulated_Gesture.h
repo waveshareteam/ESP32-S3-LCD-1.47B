@@ -1,7 +1,6 @@
 #pragma once
 
 #include <lvgl.h>
-#include "lv_conf.h"
 #include "LVGL_Driver.h"
 #include "LVGL_Example.h"
 #include "Button_Driver.h"

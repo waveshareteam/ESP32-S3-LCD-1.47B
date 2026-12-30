@@ -1,4 +1,7 @@
 #include "SD_MMC.h"
+#include <inttypes.h>
+#include <stdio.h>
+#include "esp_log.h"
 
 #define EXAMPLE_MAX_CHAR_SIZE    64
 #define MOUNT_POINT "/sdcard"
@@ -15,7 +18,7 @@ esp_err_t s_example_write_file(const char *path, char *data)
         ESP_LOGE(SD_TAG, "Failed to open file for writing");
         return ESP_FAIL;
     }
-    fprintf(f, data);
+    fputs(data, f);
     fclose(f);
     ESP_LOGI(SD_TAG, "File written");
 
@@ -52,7 +55,7 @@ void SD_Init(void)
     // Options for mounting the filesystem.
     // If format_if_mount_failed is set to true, SD card will be partitioned and formatted in case when mounting fails.  false true
     esp_vfs_fat_sdmmc_mount_config_t mount_config = {
-        .format_if_mount_failed = true,           
+        .format_if_mount_failed = true,
         .max_files = 5,
         .allocation_unit_size = 16 * 1024
     };
@@ -82,7 +85,7 @@ void SD_Init(void)
     slot_config.d1 = CONFIG_EXAMPLE_PIN_D1;
     slot_config.d2 = CONFIG_EXAMPLE_PIN_D2;
     slot_config.d3 = CONFIG_EXAMPLE_PIN_D3;
-    
+
     // Enable internal pullups on enabled pins. The internal pullups are insufficient however, please make sure 10k external pullups are connected on the bus. This is for debug / example purpose only.
     slot_config.flags |= SDMMC_SLOT_FLAG_INTERNAL_PULLUP;
 
@@ -112,7 +115,7 @@ void Flash_Searching(void)
     if(esp_flash_get_physical_size(NULL, &Flash_Size) == ESP_OK)
     {
         Flash_Size = Flash_Size / (uint32_t)(1024 * 1024);
-        printf("Flash size: %ld MB\n", Flash_Size);
+        printf("Flash size: %" PRIu32 " MB\n", Flash_Size);
     }
     else{
         printf("Get flash size failed\n");

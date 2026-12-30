@@ -50,6 +50,7 @@ ESP32-S3-LCD-1.47B 集成 ESP32-S3、1.47 英寸 ST7789 LCD、MicroSD 卡槽、Q
 | 示例 | 主要功能 |
 | --- | --- |
 | [ESP32-S3-LCD-1.47B-Test](examples/esp-idf/ESP32-S3-LCD-1.47B-Test/) | LCD、LVGL、MicroSD、IMU、电池、RGB 灯和无线演示 |
+| [LCD_Image](examples/esp-idf/LCD_Image/) | 从 MicroSD 卡根目录读取 PNG 图片，每 2 秒切换一张 |
 
 ### Arduino
 
@@ -64,7 +65,7 @@ ESP32-S3-LCD-1.47B 集成 ESP32-S3、1.47 英寸 ST7789 LCD、MicroSD 卡槽、Q
 
 | 开发框架 | 版本 | 示例数 |
 | --- | --- | ---: |
-| ESP-IDF | `v5.5.5`、`v6.0.2` | 1 |
+| ESP-IDF | `v6.1` | 2 |
 | Arduino-ESP32 | `3.3.11` | 2 |
 
 ## 📚 资料

@@ -1,7 +1,7 @@
 #ifndef BUTTON_BSP_H
 #define BUTTON_BSP_H
 #include <stdio.h>
-#include <stdbool.h>  
+#include <stdbool.h>
 #include "multi_button.h"
 
 
@@ -9,8 +9,7 @@
 
 #define Button_PIN1   BOOT_KEY_PIN
 
-extern PressEvent BOOT_KEY_State;    
-
+PressEvent button_take_event(void);
 void button_Init(void);
 
 #endif

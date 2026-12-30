@@ -1,25 +1,29 @@
-# ESP32-S3-LCD-1.47B Test
+# ESP32-S3-LCD-1.47B-Test
 
-[English](README.md) | [简体中文](README_ZH.md)
+[English](README.md) | 简体中文
 
 ## 功能
 
-运行 LVGL 界面，并演示 LCD、MicroSD 卡、QMI8658 IMU、电池检测、RGB 灯和无线模块。
+通过 LVGL 界面查看存储容量、电池电压、QMI8658 姿态和无线扫描结果，并测试 RGB 灯及背光。
 
 ## 硬件需求
 
-- ESP32-S3-LCD-1.47B 开发板
+使用 ESP32-S3-LCD-1.47B 和 MicroSD 卡。测试前请备份卡内数据，挂载失败时程序可能格式化存储卡。
 
 ## 怎么运行
 
-```bash
-idf.py set-target esp32s3 build flash monitor
+插入存储卡并通过 USB 连接开发板。在 ESP-IDF v6.1（6.1.0）终端中进入本目录，将 `PORT` 替换为实际串口。
+
+```sh
+idf.py set-target esp32s3
+idf.py build
+idf.py -p PORT flash monitor
 ```
 
 ## 预期现象
 
-LCD 显示 LVGL 示例界面，后台任务更新 IMU 和电池读数，同时运行 RGB 和无线演示。
+屏幕显示板载参数。单击或双击 BOOT 选择下一项或上一项，长按 BOOT 操作当前选中的可点击控件。
 
 ## 常见问题
 
-项目要求开发板使用 16 MB Flash 和 8 MB PSRAM，并依赖板载外设。
+若无法读取存储卡，请检查串口挂载日志和卡的连接。
