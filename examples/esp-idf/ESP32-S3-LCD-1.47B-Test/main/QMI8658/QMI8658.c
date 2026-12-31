@@ -1,9 +1,11 @@
 #include "QMI8658.h"
+#include <stdio.h>
+#include "esp_log.h"
 
 IMUdata Accel;
 IMUdata Gyro;
 
-uint8_t Device_addr ; // default for SD0/SA0 low, 0x6A if high
+static i2c_master_dev_handle_t qmi_device;
 acc_scale_t acc_scale = ACC_RANGE_4G;
 gyro_scale_t gyro_scale = GYR_RANGE_64DPS;
 acc_odr_t acc_odr = acc_odr_norm_8000;
@@ -22,15 +24,18 @@ uint32_t reading_timestamp_us; // timestamp in arduino micros() time
 void QMI8658_Init(void)
 {
     uint8_t buf[1];
-    Device_addr = QMI8658_L_SLAVE_ADDRESS;     
-    I2C_Read(Device_addr, QMI8658_REVISION_ID, buf, 1);
+    ESP_ERROR_CHECK(I2C_AddDevice(QMI8658_L_SLAVE_ADDRESS, &qmi_device));
+    if (I2C_Read(qmi_device, QMI8658_REVISION_ID, buf, 1) != ESP_OK) {
+        ESP_LOGW("QMI8658", "Sensor not responding");
+        return;
+    }
     printf("QMI8658 Device ID: %x\r\n",buf[0]);    // Get chip id
-    setState(sensor_running);             
+    setState(sensor_running);
 
-    setAccScale(acc_scale);            
-    setAccODR(acc_odr);                    
-    setAccLPF(LPF_MODE_0);                  
-    switch (acc_scale) {                
+    setAccScale(acc_scale);
+    setAccODR(acc_odr);
+    setAccLPF(LPF_MODE_0);
+    switch (acc_scale) {
         // Possible accelerometer scales (and their register bit settings) are:
         // 2 Gs (00), 4 Gs (01), 8 Gs (10), and 16 Gs  (11).
         // Here's a bit of an algorith to calculate DPS/(ADC tick) based on that
@@ -41,10 +46,10 @@ void QMI8658_Init(void)
         case ACC_RANGE_16G: accelScales = 16.0 / 32768.0; break;
     }
 
-    setGyroScale(gyro_scale);              
-    setGyroODR(gyro_odr);                       
-    setGyroLPF(LPF_MODE_3);                
-    switch (gyro_scale) {                  
+    setGyroScale(gyro_scale);
+    setGyroODR(gyro_odr);
+    setGyroLPF(LPF_MODE_3);
+    switch (gyro_scale) {
         // Possible gyro scales (and their register bit settings) are:
         // 250 DPS (00), 500 DPS (01), 1000 DPS (10), and 2000 DPS  (11).
         // Here's a bit of an algorith to calculate DPS/(ADC tick) based on that
@@ -60,7 +65,9 @@ void QMI8658_Init(void)
 }
 void QMI8658_Loop(void)
 {
-  getAccelerometer();
+    if (sensor_state == sensor_running) {
+        getAccelerometer();
+    }
 }
 
 /**
@@ -70,7 +77,7 @@ void QMI8658_Loop(void)
  */
 void QMI8658_transmit(uint8_t addr, uint8_t data)
 {
-    I2C_Write(Device_addr, addr, &data, 1);
+    I2C_Write(qmi_device, addr, &data, 1);
 }
 
 /**
@@ -80,8 +87,8 @@ void QMI8658_transmit(uint8_t addr, uint8_t data)
  */
 uint8_t QMI8658_receive(uint8_t addr)
 {
-    uint8_t retval;
-    I2C_Read(Device_addr, addr, &retval, 1);
+    uint8_t retval = 0;
+    I2C_Read(qmi_device, addr, &retval, 1);
     return retval;
 }
 
@@ -264,7 +271,7 @@ void getAccelerometer(void)
 {
 
     uint8_t buf[6];
-    I2C_Read(Device_addr, QMI8658_AX_L, buf, 6);
+    if (I2C_Read(qmi_device, QMI8658_AX_L, buf, sizeof(buf)) != ESP_OK) return;
     Accel.x = (float)((int16_t)((buf[1]<<8) | (buf[0])));
     Accel.y = (float)((int16_t)((buf[3]<<8) | (buf[2])));
     Accel.z = (float)((int16_t)((buf[5]<<8) | (buf[4])));
@@ -276,7 +283,7 @@ void getAccelerometer(void)
 void getGyroscope(void)
 {
     uint8_t buf[6];
-    I2C_Read(Device_addr, QMI8658_GX_L, buf, 6);
+    if (I2C_Read(qmi_device, QMI8658_GX_L, buf, sizeof(buf)) != ESP_OK) return;
     Gyro.x = (float)((int16_t)((buf[1]<<8) | (buf[0])));
     Gyro.y = (float)((int16_t)((buf[3]<<8) | (buf[2])));
     Gyro.z = (float)((int16_t)((buf[5]<<8) | (buf[4])));
@@ -284,20 +291,3 @@ void getGyroscope(void)
     Gyro.y = Gyro.y * gyroScales;
     Gyro.z = Gyro.z * gyroScales;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

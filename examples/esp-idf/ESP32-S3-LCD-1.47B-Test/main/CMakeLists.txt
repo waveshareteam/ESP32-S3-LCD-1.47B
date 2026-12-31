@@ -1,6 +1,6 @@
 idf_component_register(
-                         SRCS "main.c" 
-                              "LCD_Driver/Vernon_ST7789T/Vernon_ST7789T.c" 
+                         SRCS "main.c"
+                              "LCD_Driver/Vernon_ST7789T/Vernon_ST7789T.c"
                               "LCD_Driver/ST7789.c"
                               "LVGL_Driver/LVGL_Driver.c"
                               "LVGL_UI/LVGL_Example.c"
@@ -14,13 +14,20 @@ idf_component_register(
                               "I2C_Driver/I2C_Driver.c"
                               "QMI8658/QMI8658.c"
 
-                         INCLUDE_DIRS 
-                              "./LCD_Driver/Vernon_ST7789T" 
-                              "./LCD_Driver" 
-                              "./LVGL_Driver" 
-                              "./LVGL_UI" 
+                         PRIV_REQUIRES
+                              bt esp_event esp_netif esp_wifi nvs_flash
+                              esp_adc esp_lcd esp_timer fatfs sdmmc spi_flash
+                              esp_driver_gpio esp_driver_i2c esp_driver_ledc
+                              esp_driver_sdmmc esp_driver_spi
+                              espressif__led_strip lvgl__lvgl
+
+                         INCLUDE_DIRS
+                              "./LCD_Driver/Vernon_ST7789T"
+                              "./LCD_Driver"
+                              "./LVGL_Driver"
+                              "./LVGL_UI"
                               "./SD_Card"
-                              "./RGB" 
+                              "./RGB"
                               "./Wireless"
                               "./I2C_Driver"
                               "./QMI8658"

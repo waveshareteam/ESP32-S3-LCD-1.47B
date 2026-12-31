@@ -50,6 +50,7 @@ Factory firmware restores the out-of-box demo. Download [`ESP32-S3-LCD-1.47B_Fac
 | Example | Main feature |
 | --- | --- |
 | [ESP32-S3-LCD-1.47B-Test](examples/esp-idf/ESP32-S3-LCD-1.47B-Test/) | LCD, LVGL, microSD, IMU, battery, RGB LED, and wireless demo |
+| [LCD_Image](examples/esp-idf/LCD_Image/) | Cycle through PNG images in the root of a microSD card every 2 seconds |
 
 ### Arduino
 
@@ -64,7 +65,7 @@ Libraries used by the sketches are bundled in [`examples/arduino/libraries`](exa
 
 | Framework | Version | Examples |
 | --- | --- | ---: |
-| ESP-IDF | `v5.5.5`, `v6.0.2` | 1 |
+| ESP-IDF | `v6.1` | 2 |
 | Arduino-ESP32 | `3.3.11` | 2 |
 
 ## 📚 Resources

@@ -1,4 +1,6 @@
 #include "LVGL_Example.h"
+#include <inttypes.h>
+#include <string.h>
 
 /**********************
  *      TYPEDEFS
@@ -52,11 +54,11 @@ size_t Simulated_panel1_Size;
 
 void Lvgl_Example1(void){
 
-  disp_size = DISP_SMALL;                            
+  disp_size = DISP_SMALL;
 
-  font_large = LV_FONT_DEFAULT;                             
-  font_normal = LV_FONT_DEFAULT;                         
-  
+  font_large = LV_FONT_DEFAULT;
+  font_normal = LV_FONT_DEFAULT;
+
   lv_coord_t tab_h;
   tab_h = 45;
   #if LV_FONT_MONTSERRAT_18
@@ -69,7 +71,7 @@ void Lvgl_Example1(void){
   #else
     LV_LOG_WARN("LV_FONT_MONTSERRAT_12 is not enabled for the widgets demo. Using LV_FONT_DEFAULT instead.");
   #endif
-  
+
   lv_style_init(&style_text_muted);
   lv_style_set_text_opa(&style_text_muted, LV_OPA_90);
 
@@ -90,10 +92,10 @@ void Lvgl_Example1(void){
 
 
   Page_panel[0]  = lv_tabview_add_tab(tv, "Onboard");
-  
-  
+
+
   Onboard_create(Page_panel[0] );
-  
+
   lv_obj_t *temp_objects[] = {SD_Size, FlashSize, BAT_Volts, Board_deflection, Wireless_Scan, Backlight_subtract, Backlight_add};
   memcpy(Simulated_panel1, temp_objects, sizeof(temp_objects));
   Simulated_panel1_Size = sizeof(temp_objects)/sizeof(lv_obj_t*);
@@ -184,35 +186,35 @@ static void Onboard_create(lv_obj_t * parent)
   lv_label_set_text(Backlight_label, "Backlight brightness");
   lv_obj_add_style(Backlight_label, &style_text_muted, 0);
 
- 
-  Backlight_subtract = lv_label_create(panel1);                   
-  lv_label_set_text(Backlight_subtract, LV_SYMBOL_MINUS); 
-  lv_obj_set_style_text_font(Backlight_subtract, &lv_font_montserrat_14, 0); 
-  lv_obj_align(Backlight_subtract, LV_ALIGN_CENTER, 0, 0); 
+
+  Backlight_subtract = lv_label_create(panel1);
+  lv_label_set_text(Backlight_subtract, LV_SYMBOL_MINUS);
+  lv_obj_set_style_text_font(Backlight_subtract, &lv_font_montserrat_14, 0);
+  lv_obj_align(Backlight_subtract, LV_ALIGN_CENTER, 0, 0);
   lv_obj_add_event_cb(Backlight_subtract, Backlight_adjustment_event_cb, LV_EVENT_CLICKED, NULL);
-  lv_obj_add_flag(Backlight_subtract, LV_OBJ_FLAG_CLICKABLE); 
+  lv_obj_add_flag(Backlight_subtract, LV_OBJ_FLAG_CLICKABLE);
 
 
-  Backlight_slider = lv_slider_create(panel1);                                 
-  lv_obj_add_flag(Backlight_slider, LV_OBJ_FLAG_CLICKABLE);    
-  lv_obj_set_size(Backlight_slider, 100, 20);              
-  lv_obj_set_style_radius(Backlight_slider, 3, LV_PART_KNOB);               // Adjust the value for more or less rounding                                            
-  lv_obj_set_style_bg_opa(Backlight_slider, LV_OPA_TRANSP, LV_PART_KNOB);                               
-  // lv_obj_set_style_pad_all(Backlight_slider, 0, LV_PART_KNOB);                                            
-  lv_obj_set_style_bg_color(Backlight_slider, lv_color_hex(0xAAAAAA), LV_PART_KNOB);               
-  lv_obj_set_style_bg_color(Backlight_slider, lv_color_hex(0xFFFFFF), LV_PART_INDICATOR);             
-  lv_obj_set_style_outline_width(Backlight_slider, 2, LV_PART_INDICATOR);  
-  lv_obj_set_style_outline_color(Backlight_slider, lv_color_hex(0xD3D3D3), LV_PART_INDICATOR);      
-  lv_slider_set_range(Backlight_slider, 5, Backlight_MAX);              
-  lv_slider_set_value(Backlight_slider, LCD_Backlight, LV_ANIM_ON);  
+  Backlight_slider = lv_slider_create(panel1);
+  lv_obj_add_flag(Backlight_slider, LV_OBJ_FLAG_CLICKABLE);
+  lv_obj_set_size(Backlight_slider, 100, 20);
+  lv_obj_set_style_radius(Backlight_slider, 3, LV_PART_KNOB);               // Adjust the value for more or less rounding
+  lv_obj_set_style_bg_opa(Backlight_slider, LV_OPA_TRANSP, LV_PART_KNOB);
+  // lv_obj_set_style_pad_all(Backlight_slider, 0, LV_PART_KNOB);
+  lv_obj_set_style_bg_color(Backlight_slider, lv_color_hex(0xAAAAAA), LV_PART_KNOB);
+  lv_obj_set_style_bg_color(Backlight_slider, lv_color_hex(0xFFFFFF), LV_PART_INDICATOR);
+  lv_obj_set_style_outline_width(Backlight_slider, 2, LV_PART_INDICATOR);
+  lv_obj_set_style_outline_color(Backlight_slider, lv_color_hex(0xD3D3D3), LV_PART_INDICATOR);
+  lv_slider_set_range(Backlight_slider, 5, Backlight_MAX);
+  lv_slider_set_value(Backlight_slider, LCD_Backlight, LV_ANIM_ON);
 
 
-  Backlight_add = lv_label_create(panel1);                   
-  lv_label_set_text(Backlight_add, LV_SYMBOL_PLUS); 
-  lv_obj_set_style_text_font(Backlight_add, &lv_font_montserrat_14, 0); 
-  lv_obj_align(Backlight_add, LV_ALIGN_CENTER, 0, 0); 
+  Backlight_add = lv_label_create(panel1);
+  lv_label_set_text(Backlight_add, LV_SYMBOL_PLUS);
+  lv_obj_set_style_text_font(Backlight_add, &lv_font_montserrat_14, 0);
+  lv_obj_align(Backlight_add, LV_ALIGN_CENTER, 0, 0);
   lv_obj_add_event_cb(Backlight_add, Backlight_adjustment_event_cb, LV_EVENT_CLICKED, NULL);
-  lv_obj_add_flag(Backlight_add, LV_OBJ_FLAG_CLICKABLE); 
+  lv_obj_add_flag(Backlight_add, LV_OBJ_FLAG_CLICKABLE);
 
 
   // 器件布局
@@ -243,7 +245,7 @@ static void Onboard_create(lv_obj_t * parent)
     40,               /*Box*/
     LV_GRID_CONTENT,  /*Box title*/
     40,               /*Box*/
-    LV_GRID_TEMPLATE_LAST          
+    LV_GRID_TEMPLATE_LAST
   };
 
   lv_obj_set_grid_cell(panel1, LV_GRID_ALIGN_STRETCH, 0, 1, LV_GRID_ALIGN_START, 0, 1);
@@ -265,17 +267,17 @@ static void Onboard_create(lv_obj_t * parent)
   lv_obj_set_grid_cell(Backlight_slider, LV_GRID_ALIGN_STRETCH, 2, 1, LV_GRID_ALIGN_CENTER, 14, 1);
   lv_obj_set_grid_cell(Backlight_add, LV_GRID_ALIGN_CENTER, 4, 1, LV_GRID_ALIGN_CENTER, 14, 1);
   // 器件布局 END
-  
+
   auto_step_timer = lv_timer_create(example1_increase_lvgl_tick, 100, NULL);
 }
 
 void example1_increase_lvgl_tick(lv_timer_t * t)
 {
-  char buf[100]={0}; 
-  
-  snprintf(buf, sizeof(buf), "%ld MB\r\n", SDCard_Size);
+  char buf[100]={0};
+
+  snprintf(buf, sizeof(buf), "%" PRIu32 " MB\r\n", SDCard_Size);
   lv_textarea_set_placeholder_text(SD_Size, buf);
-  snprintf(buf, sizeof(buf), "%ld MB\r\n", Flash_Size);
+  snprintf(buf, sizeof(buf), "%" PRIu32 " MB\r\n", Flash_Size);
   lv_textarea_set_placeholder_text(FlashSize, buf);
   snprintf(buf, sizeof(buf), "%.2f V\r\n", BAT_analogVolts);
   lv_textarea_set_placeholder_text(BAT_Volts, buf);
@@ -288,7 +290,7 @@ void example1_increase_lvgl_tick(lv_timer_t * t)
     snprintf(buf, sizeof(buf), "W: %d  B: %d\r\n",WIFI_NUM,BLE_NUM);
     // snprintf(buf, sizeof(buf), "WIFI: %d  \r\n",WIFI_NUM);
   lv_textarea_set_placeholder_text(Wireless_Scan, buf);
-  lv_slider_set_value(Backlight_slider, LCD_Backlight, LV_ANIM_ON); 
+  lv_slider_set_value(Backlight_slider, LCD_Backlight, LV_ANIM_ON);
   LVGL_Backlight_adjustment(LCD_Backlight);
 }
 
@@ -301,7 +303,7 @@ static void ta_event_cb(lv_event_t * e)
 void Backlight_adjustment_event_cb(lv_event_t * e) {
 
   lv_obj_t * target = lv_event_get_target(e);
-  uint8_t Backlight = lv_slider_get_value(Backlight_slider);  
+  uint8_t Backlight = lv_slider_get_value(Backlight_slider);
   if(target == Backlight_add){
     if(Backlight < 99)
       Backlight = Backlight + 2;
@@ -309,7 +311,7 @@ void Backlight_adjustment_event_cb(lv_event_t * e) {
       printf("Backlight out of range: %d\n", Backlight);
       Backlight = 100;
     }
-    
+
   }
   else if(target == Backlight_subtract){
     if(Backlight > 1)
@@ -320,7 +322,7 @@ void Backlight_adjustment_event_cb(lv_event_t * e) {
     }
   }
   if ((Backlight > 0 && Backlight <= Backlight_MAX) || Backlight == 0 ) {
-    lv_slider_set_value(Backlight_slider, Backlight, LV_ANIM_ON); 
+    lv_slider_set_value(Backlight_slider, Backlight, LV_ANIM_ON);
     LCD_Backlight = Backlight;
     LVGL_Backlight_adjustment(Backlight);
   }
@@ -328,11 +330,5 @@ void Backlight_adjustment_event_cb(lv_event_t * e) {
 }
 
 void LVGL_Backlight_adjustment(uint8_t Backlight) {
-  Set_Backlight(Backlight);                                 
+  Set_Backlight(Backlight);
 }
-
-
-
-
-
-
